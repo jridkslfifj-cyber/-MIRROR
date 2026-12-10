@@ -3324,28 +3324,31 @@ boot();
 # ----------------------------------------------------------------------------
 # اجرا
 # ----------------------------------------------------------------------------
-def lan_ip():
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try:
-        s.connect(('10.255.255.255', 1))
-        return s.getsockname()[0]
-    except Exception:
-        return '127.0.0.1'
-    finally:
-        s.close()
 
+init_db()
 
 if __name__ == '__main__':
-    init_db()
-    threading.Thread(target=background_worker, name='mirror-maintenance', daemon=True).start()
+    threading.Thread(
+        target=background_worker,
+        name='mirror-maintenance',
+        daemon=True
+    ).start()
+
     print('=' * 48)
     print(' MIRROR v8 cyber edition online')
     print(' this phone   :  http://127.0.0.1:%d' % PORT)
+
     if HOST == '0.0.0.0':
         print(' same wifi    :  http://%s:%d' % (lan_ip(), PORT))
+
     print('=' * 48)
+
     try:
-        threading.Timer(1.2, lambda: webbrowser.open('http://127.0.0.1:%d' % PORT)).start()
+        threading.Timer(
+            1.2,
+            lambda: webbrowser.open('http://127.0.0.1:%d' % PORT)
+        ).start()
     except Exception:
         pass
+
     app.run(host=HOST, port=PORT, debug=False, threaded=True)
